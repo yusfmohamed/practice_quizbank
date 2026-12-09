@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Approved Questions</h1>
+{% for q in questions %}<section class="panel"><h3>{{ q.question }}</h3><p class="muted">{{ q.course }} · Week {{ q.week }}</p>
+<form method="post" action="{{ url_for('publish', qid=q.id) }}"><button>Publish Question</button></form></section>
+{% else %}<p>No approved questions are waiting to be published.</p>{% endfor %}
+{% endblock %}

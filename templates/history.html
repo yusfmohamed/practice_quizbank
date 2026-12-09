@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Quiz History</h1>
+{% for attempt in attempts %}<section class="panel"><b>{{ attempt.course }} · Week {{ attempt.week }}</b><p>Score: {{ attempt.score }}%</p><a href="{{ url_for('result', attempt_id=attempt.id) }}">View attempt details</a></section>
+{% else %}<p>You have not completed any quizzes yet.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<section class="panel narrow"><h1>Start Practice Quiz</h1><p class="muted">Choose a course and week. You need 10 published questions.</p>
+<form method="post"><label>Course<input name="course" required></label><label>Week<input name="week" type="number" min="1" required></label><button>Generate Quiz</button></form></section>
+{% endblock %}

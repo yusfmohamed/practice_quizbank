@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="panel result"><h1>Your Result</h1><div class="score">{{ attempt.score }}%</div><p>{{ attempt.course }} · Week {{ attempt.week }}</p></section>
+<h2>Answer Review</h2>
+{% for q in questions %}<section class="panel"><h3>{{ loop.index }}. {{ q.question }}</h3>
+<p>Your answer: {{ q.answer|upper }} · Correct answer: {{ q.correct|upper }}</p><p><b>Explanation:</b> {{ q.explanation }}</p></section>{% endfor %}
+<a class="button" href="{{ url_for('history') }}">View Quiz History</a>
+{% endblock %}

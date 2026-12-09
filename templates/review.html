@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Questions Pending Review</h1>
+{% for q in questions %}<section class="panel">
+  <h3>{{ q.question }}</h3><p class="muted">{{ q.course }} · Week {{ q.week }} · Author: {{ q.author }}</p>
+  <ol type="A"><li>{{ q.a }}</li><li>{{ q.b }}</li><li>{{ q.c }}</li><li>{{ q.d }}</li></ol>
+  <p><b>Correct:</b> {{ q.correct|upper }} · <b>Explanation:</b> {{ q.explanation }}</p>
+  <form method="post" action="{{ url_for('decision', qid=q.id) }}"><button name="status" value="approved">Approve</button><button class="danger" name="status" value="rejected">Reject</button></form>
+</section>{% else %}<p>There are no questions waiting for review.</p>{% endfor %}
+{% endblock %}

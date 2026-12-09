@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Dashboard · ECU Practice Quiz Bank{% endblock %}{% block content %}
+<section class="dashboard-page">
+ <div class="dashboard-heading"><div><span class="page-kicker">ECU / LEARNING SPACE</span><h1>Good to have you here<span>.</span></h1><p class="muted">Welcome back, {{ session.username }}. Ready to make progress today?</p></div><div class="dashboard-role"><span class="role-avatar">{{ session.role[0]|upper }}</span><span><small>YOUR ROLE</small><b>{{ session.role|title }}</b></span></div></div>
+ <div class="dashboard-banner"><div class="banner-copy"><span class="banner-label">PRACTICE QUIZ BANK</span><h2>Small steps.<br>Stronger knowledge.</h2><p>Make every question count. Learn at your pace and keep moving forward.</p></div><div class="banner-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-paper"><b>Q.</b><span></span><span></span><span></span><strong>✓</strong></div><div class="art-caption">ECU · LEARN MORE</div></div></div>
+ <div class="section-heading"><div><span class="page-kicker">YOUR WORKSPACE</span><h2>What would you like to do?</h2></div><span class="section-note">SELECT AN ACTION TO CONTINUE</span></div>
+ <div class="grid dashboard-grid">
+ {% if session.role == 'admin' %}
+ <a class="tile" href="{{ url_for('manage_users') }}"><span class="tile-top"><span class="tile-icon">♙</span><span class="tile-index">01 / ADMIN</span></span><h2>Manage users</h2><p>View registered accounts and assign Student, TA or Instructor roles.</p><span class="tile-link">Open user management <b>↗</b></span></a>
+ {% elif session.role == 'ta' %}
+ <a class="tile" href="{{ url_for('new_question') }}"><span class="tile-top"><span class="tile-icon">＋</span><span class="tile-index">01 / CREATE</span></span><h2>Create a question</h2><p>Build a new MCQ, add answer choices and an explanation, then save it as a draft.</p><span class="tile-link">Create MCQ <b>↗</b></span></a>
+ <a class="tile" href="{{ url_for('my_questions') }}"><span class="tile-top"><span class="tile-icon">▤</span><span class="tile-index">02 / MANAGE</span></span><h2>My questions</h2><p>Review your question bank and send completed drafts for instructor review.</p><span class="tile-link">Manage questions <b>↗</b></span></a>
+ {% elif session.role == 'instructor' %}
+ <a class="tile" href="{{ url_for('review') }}"><span class="tile-top"><span class="tile-icon">⌕</span><span class="tile-index">01 / REVIEW</span></span><h2>Review questions</h2><p>Check submitted questions and decide which ones are ready to be approved.</p><span class="tile-link">Open review queue <b>↗</b></span></a>
+ <a class="tile" href="{{ url_for('approved') }}"><span class="tile-top"><span class="tile-icon">✓</span><span class="tile-index">02 / PUBLISH</span></span><h2>Publish questions</h2><p>Manage approved questions and make them available for student quizzes.</p><span class="tile-link">View approved questions <b>↗</b></span></a>
+ {% else %}
+ <a class="tile" href="{{ url_for('start_quiz') }}"><span class="tile-top"><span class="tile-icon">▷</span><span class="tile-index">01 / PRACTICE</span></span><h2>Start a quiz</h2><p>Choose your course and week, then challenge yourself with 10 random questions.</p><span class="tile-link">Start practicing <b>↗</b></span></a>
+ <a class="tile" href="{{ url_for('history') }}"><span class="tile-top"><span class="tile-icon">◷</span><span class="tile-index">02 / PROGRESS</span></span><h2>Quiz history</h2><p>Explore previous attempts, check your scores and revisit explanations.</p><span class="tile-link">View your history <b>↗</b></span></a>
+ {% endif %}
+ </div>
+ <div class="dashboard-note"><span>✦</span><p><b>Your next achievement starts here.</b> Stay curious, keep practicing, and celebrate every improvement.</p></div>
+</section>{% endblock %}

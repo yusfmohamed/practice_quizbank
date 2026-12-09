@@ -1,0 +1,37 @@
+name: Python CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Lint Python source
+        run: ruff check --select F app.py database.py quiz_logic.py tests
+      - name: Run unit and Gherkin tests with full application coverage
+        run: pytest -q --cov=app --cov=database --cov=quiz_logic --cov-report=term-missing --cov-fail-under=80
+      - name: Build Docker image
+        run: docker build -t practice-question-bank .
+      - name: Smoke-test Docker container
+        run: |
+          docker run -d --name pqb-smoke -p 8000:8000 -e SECRET_KEY=ci-test-secret -e DATABASE_PATH=/tmp/quiz_bank.db practice-question-bank
+          for attempt in $(seq 1 20); do
+            if curl --fail http://127.0.0.1:8000/login; then
+              docker rm -f pqb-smoke
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs pqb-smoke
+          docker rm -f pqb-smoke
+          exit 1

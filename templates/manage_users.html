@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Manage Users · ECU Practice Quiz Bank{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+ <div class="dashboard-heading">
+  <div><span class="page-kicker">ECU / ADMINISTRATION</span><h1>Manage users<span>.</span></h1><p class="muted">Assign the correct access level to each account.</p></div>
+  <div class="dashboard-role"><span class="role-avatar">A</span><span><small>YOUR ROLE</small><b>Admin</b></span></div>
+ </div>
+ <div class="section-heading"><div><span class="page-kicker">USER ACCOUNTS</span><h2>Registered users</h2></div><span class="section-note">{{ users|length }} ACCOUNT(S)</span></div>
+ <div class="user-management-list">
+ {% for user in users %}
+  <form method="post" class="user-management-row">
+   <input type="hidden" name="user_id" value="{{ user.id }}">
+   <div class="user-management-info"><strong>{{ user.username }}</strong><span>Current role: {{ user.role|title }}</span></div>
+   {% if user.role == 'admin' %}
+    <span class="user-role-label">Admin account (protected)</span>
+   {% else %}
+    <label class="user-role-control">Role
+     <select name="role" aria-label="Role for {{ user.username }}">
+      <option value="student" {% if user.role == 'student' %}selected{% endif %}>Student</option>
+      <option value="ta" {% if user.role == 'ta' %}selected{% endif %}>TA</option>
+      <option value="instructor" {% if user.role == 'instructor' %}selected{% endif %}>Instructor</option>
+     </select>
+    </label>
+    <button type="submit" class="login-submit user-save-button">Save role</button>
+   {% endif %}
+  </form>
+ {% else %}
+  <p class="muted">No user accounts found.</p>
+ {% endfor %}
+ </div>
+ <p class="muted">Admin accounts are protected. New public registrations always receive the Student role.</p>
+ <a class="tile-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+</section>
+{% endblock %}

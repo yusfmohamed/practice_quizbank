@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Create Account · ECU Practice Quiz Bank{% endblock %}
+{% block content %}
+<section class="login-layout signup-layout">
+ <div class="login-intro">
+  <div class="intro-brandline"><span>ECU</span><i></i><small>LEARNING • PRACTICE • ACHIEVEMENT</small></div>
+  <p class="intro-overline">START YOUR LEARNING JOURNEY</p>
+  <h1>One account.<br><em>More progress.</em></h1>
+  <p class="intro-copy">Create your student account and start practising.</p>
+  <div class="login-feature-row"><div><b>01</b><span>Enter your<br>details</span></div><div><b>02</b><span>Create your<br>login details</span></div><div><b>03</b><span>Start using<br>the platform</span></div></div>
+  <div class="intro-stamp">EDUCATION<br><strong>NEW ERA</strong></div>
+ </div>
+ <section class="login-card">
+  <div class="card-topline"><span class="card-symbol">ECU</span><span>NEW ACCOUNT</span></div>
+  <h2>Create account<span>.</span></h2><p class="muted">Fill in the details below to register.</p>
+  <form method="post" class="login-form">
+   <label>Username<input name="username" value="{{ username|default('') }}" autocomplete="username" placeholder="3–24 letters, numbers or _" required minlength="3" maxlength="24"></label>
+   <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" required minlength="6"></label>
+   <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" placeholder="Enter your password again" required minlength="6"></label>
+   <label>Account type
+    <select name="role" required>
+     <option value="student" {% if selected_role|default('student') == 'student' %}selected{% endif %}>Student</option>
+     <option value="ta" {% if selected_role == 'ta' %}selected{% endif %}>TA</option>
+     <option value="instructor" {% if selected_role == 'instructor' %}selected{% endif %}>Instructor</option>
+    </select>
+   </label>
+   <button type="submit" class="login-submit">Create my account <span>→</span></button>
+  </form>
+  <p class="signup-prompt">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  <p class="login-foot">EGYPTIAN CHINESE UNIVERSITY · ECU</p>
+ </section>
+</section>
+{% endblock %}
